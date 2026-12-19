@@ -2,7 +2,7 @@
 
 Website for the Local Books 12-week trial: 20 staff-picked graphic novels with price, availability and a staff review, 48-hour reservations paid at the counter, a "Help me choose" recommender, weekly staff review links and a free email membership.
 
-**Live site:** https://byt3kn8.github.io/local-bookstore/
+**Live site:** https://steadylocalbooks.github.io/
 
 No server, database or API keys. It runs on GitHub Pages.
 
@@ -18,8 +18,8 @@ Covers load automatically from Open Library. To use your own photo of a cover, a
 
 ## Track channels
 Share links with a source so each reservation email says where the customer came from:
-- Instagram: `https://byt3kn8.github.io/local-bookstore/?src=instagram`
-- TikTok: `https://byt3kn8.github.io/local-bookstore/?src=tiktok`
-- Newsletter: `https://byt3kn8.github.io/local-bookstore/?src=email`
+- Instagram: `https://steadylocalbooks.github.io/?src=instagram`
+- TikTok: `https://steadylocalbooks.github.io/?src=tiktok`
+- Newsletter: `https://steadylocalbooks.github.io/?src=email`
 
 Photos: Unsplash (Katelyn Warner, Rahul Mishra, Tom Juggins). Covers: Open Library. Prices are examples for the trial.
