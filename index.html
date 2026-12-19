@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Books — Reserve online, collect in store</title>
+<meta name="description" content="Local Books staff picks: 20 graphic novels for families. See price and availability, reserve online and collect within 48 hours. Pay at the counter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF8F4;--card:#FFFFFF;--ink:#1D2433;--soft:#555D70;--line:#E6E1D7;--green:#1F4D3A;--green2:#E3EFE8;--orange:#F26B3A;--orange2:#FDE7DC;--ok:#1E7A4E;--warn:#A85A00;--bad:#B42318}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.5px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.green{background:var(--green)}.btn.ghost{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eyebrow{font-weight:700;color:var(--orange);font-size:14px}
+section{padding:64px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{background:var(--green);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Outfit,sans-serif;font-weight:800;font-size:24px;color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--green2)}
+.open{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.bagbtn{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:14px}
+</style>
+<div class="topbar">Reserve online · We hold it for 48 hours · Pay when you collect — no card details needed</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="14" height="26" rx="2" fill="#1F4D3A"/><rect x="20" y="4" width="10" height="30" rx="2" fill="#F26B3A"/><rect x="31" y="10" width="6" height="24" rx="2" fill="#1F4D3A" opacity=".55"/><rect x="2" y="34" width="36" height="3" rx="1.5" fill="#1D2433"/></svg>Local Books</a>
+<nav aria-label="Main"><a href="#picks">Staff picks</a><a href="#choose">Help me choose</a><a href="#how">How it works</a><a href="#members">Members</a><a href="#visit">Visit</a></nav>
+<span class="open" id="openNow"></span>
+<button class="bagbtn" id="myResBtn" type="button">My reservations <span id="resCount"></span></button>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;color:#fff;background:#2b2b2b center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,24,20,.82) 0%,rgba(18,24,20,.55) 45%,rgba(18,24,20,.1) 100%)}
+.hero .wrap{position:relative;padding-block:72px;width:100%}
+.hero h1{font-size:clamp(40px,6.5vw,76px);max-width:760px;color:#fff}
+.hero p{font-size:19px;max-width:560px;color:#EDEDED;margin:18px 0 26px}
+.search{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:22px;padding:8px;max-width:820px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.search input{flex:1 1 260px;border:0;outline:0;font-size:17px;min-height:48px;padding:0 14px;color:var(--ink);background:transparent}
+.search select{min-height:48px;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;background:#fff;color:var(--ink);font-weight:600}
+.credit{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.75)}
+.credit a{color:inherit}
+</style>
+<section class="hero" id="top" style="padding:0;background-image:url('https://images.unsplash.com/photo-1648999528869-5292670c6681?fm=jpg&q=70&w=2000&auto=format&fit=crop')">
+<div class="wrap">
+<span class="eyebrow" style="color:#FFB896">Staff picks · Graphic novels for the whole family</span>
+<h1>Find it online. Pick it up on your way home.</h1>
+<p>Browse our booksellers' 20 favourite graphic novels, check the price and if it's on the shelf, and reserve a copy in a minute. We'll set it aside for 48 hours.</p>
+<form class="search" id="searchForm" role="search">
+<label for="q" class="sr">Search books</label>
+<input id="q" type="search" placeholder="Search by title, author or series…" autocomplete="off">
+<label for="genre" class="sr">Genre</label><select id="genre"><option value="">All genres</option></select>
+<label for="age" class="sr">Age</label><select id="age"><option value="">Any age</option><option value="6">Ages 6–8</option><option value="9">Ages 9–12</option><option value="13">Teens 13+</option></select>
+<button class="btn" type="submit">Search</button>
+</form>
+</div>
+<div class="credit">Photo: Katelyn Warner / <a href="https://unsplash.com/photos/ZDywUJ1_Zt0">Unsplash</a></div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.step b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green2);color:var(--green);font-family:Outfit,sans-serif;font-size:20px;margin-bottom:12px}
+.step h3{font-size:21px;margin-bottom:6px}.step p{margin:0;color:var(--soft)}
+</style>
+<section id="how" style="padding-bottom:24px"><div class="wrap">
+<span class="eyebrow">How reserving works</span>
+<h2 style="font-size:clamp(30px,4vw,44px);margin-top:6px">Secure your copy before you leave home</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Pick a book</h3><p>Every title shows its price, shelf availability and a short review from one of our booksellers.</p></div>
+<div class="step"><b>2</b><h3>Reserve it</h3><p>Leave your name and email. A bookseller checks the copy and emails you a collection deadline.</p></div>
+<div class="step"><b>3</b><h3>We hold it 48 hours</h3><p>Your book waits at the counter for 48 hours from confirmation. We'll send one reminder.</p></div>
+<div class="step"><b>4</b><h3>Pay when you collect</h3><p>No card online. Pay at the counter while you're at the shopping centre.</p></div>
+</div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
+.book{display:flex;flex-direction:column;gap:8px}
+.cv{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--green2);box-shadow:0 10px 24px rgba(29,36,51,.18);cursor:pointer;border:0;padding:0;width:100%}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;text-align:left}
+.cv .fb strong{font-family:Outfit,sans-serif;font-size:22px;line-height:1.05}
+.cv .tagS{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.book h3{font-size:18px;letter-spacing:0}
+.meta{font-size:14px;color:var(--soft)}
+.stk{font-size:14px;font-weight:700}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.rev{font-size:14px;color:var(--soft);font-style:italic;margin:0}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font-weight:800;font-size:18px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;background:#fff;border-radius:20px;color:var(--soft)}
+</style>
+<section id="picks"><div class="wrap">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><span class="eyebrow">This season's shelf</span><h2 style="font-size:clamp(30px,4vw,44px);margin-top:6px" id="pickTitle">20 graphic novels our booksellers love</h2></div>
+<p class="meta" style="margin:0" id="stockNote"></p>
+</div>
+<div class="filters" id="chips"></div>
+<div class="grid" id="grid"><div class="empty">Loading our shelf…</div></div>
+<p class="meta" style="margin-top:22px">Prices are in Australian dollars and shown as examples for this trial. Covers from Open Library.</p>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px;align-items:center}
+.photo{border-radius:26px;overflow:hidden;position:relative;min-height:380px;background:#ddd center/cover no-repeat}
+.photo .credit{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.weekly{background:var(--green);color:#fff}
+.weekly .meta{color:#CFE3D8}
+.vid{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:22px;background:rgba(255,255,255,.08);border-radius:22px;padding:22px;align-items:center}
+@media(max-width:520px){.vid{grid-template-columns:1fr}}
+</style>
+<section class="weekly" id="weekly"><div class="wrap split">
+<div style="display:flex;flex-direction:column;gap:16px">
+<span class="eyebrow" style="color:#FFB896">This week's staff review</span>
+<h2 style="font-size:clamp(30px,4vw,44px);color:#fff">One bookseller. One book. Sixty seconds.</h2>
+<p style="margin:0;color:#E4EFE8;font-size:17px">Every week one of our booksellers films a short review for Instagram and TikTok, showing the cover and who'll love it. Liked it? Reserve it here and pick it up this weekend.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="igLink" href="#" target="_blank" rel="noopener">Watch on Instagram</a><a class="btn ghost" id="ttLink" href="#" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#fff">Watch on TikTok</a></div>
+</div>
+<div class="vid" id="weeklyCard"></div>
+</div></section>
+
+<style>
+.chooser{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(29,36,51,.08)}
+.chooser textarea{width:100%;min-height:96px;border-radius:14px;border:1.5px solid var(--line);padding:12px 14px;font-size:16px;resize:vertical;background:var(--bg)}
+.prefs{display:flex;flex-wrap:wrap;gap:8px}
+.answer{background:var(--green2);border-radius:18px;padding:18px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:start}
+.answer .cv{width:90px;box-shadow:none}
+.small{font-size:13px;color:var(--soft)}
+</style>
+<section id="choose"><div class="wrap split">
+<div class="photo" style="background-image:url('https://images.unsplash.com/photo-1759863738666-7584248cdf7e?fm=jpg&q=70&w=1400&auto=format&fit=crop')" role="img" aria-label="A stack of comic books next to a mug of coffee"><div class="credit">Photo: Rahul Mishra / <a href="https://unsplash.com/photos/lBwsXs4T8jo">Unsplash</a></div></div>
+<div class="chooser">
+<span class="eyebrow">Help me choose</span>
+<h2 style="font-size:clamp(28px,3.6vw,40px)">Tell us what they like. We'll find the right book.</h2>
+<p style="margin:0;color:var(--soft)">Describe the reader in your own words — a mood, a theme, a favourite show. Our recommender matches it to our 20 staff picks and explains why, then a bookseller can double-check it for you.</p>
+<label for="pref" class="sr">What does the reader like?</label>
+<textarea id="pref" placeholder="e.g. My 9-year-old loves funny mysteries and dragons, but doesn't like long chapters"></textarea>
+<div class="prefs" id="prefChips"></div>
+<button class="btn green" id="matchBtn" type="button" style="align-self:flex-start">Find a match</button>
+<div id="answer" aria-live="polite"></div>
+<p class="small" style="margin:0">Please don't include names or contact details here — we only need the reader's interests.</p>
+</div>
+</div></section>
+
+<style>
+.memb{background:var(--orange2)}
+.form{display:grid;gap:12px}
+.form input[type=email],.form input[type=text],.form select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:16px;width:100%}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--green)}
+</style>
+<section class="memb" id="members"><div class="wrap split">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="eyebrow">Free email membership</span>
+<h2 style="font-size:clamp(30px,4vw,44px)">Never miss the next volume.</h2>
+<p style="margin:0;font-size:17px">Join free and pick your favourite genres or series. Each month you'll get a short reading list chosen by our booksellers, and when a new volume in your series arrives, we'll email you a link to reserve it first.</p>
+<p class="small" style="margin:0">Every email has an unsubscribe link. Reservation emails are kept separate from marketing.</p>
+</div>
+<form class="form" id="joinForm" style="background:#fff;border-radius:26px;padding:26px">
+<label for="jEmail" style="font-weight:600">Your email</label>
+<input id="jEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+<span style="font-weight:600">I'm interested in</span>
+<div class="checks" id="jGenres"></div>
+<label for="jSeries" style="font-weight:600">Alert me about new volumes in (optional)</label>
+<select id="jSeries"><option value="">Choose a series</option></select>
+<button class="btn green" type="submit">Join for free</button>
+<p class="small" id="joinMsg" style="margin:0"></p>
+</form>
+</div></section>
+
+<style>
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:15px}
+.hrs .today{font-weight:700;color:var(--green)}
+footer{background:var(--ink);color:#C8CCD6;font-size:14px;padding:36px 0}
+</style>
+<section id="visit"><div class="wrap split">
+<div class="photo" style="min-height:420px;background-image:url('https://images.unsplash.com/photo-1744748213287-ee4524885ab3?fm=jpg&q=70&w=1400&auto=format&fit=crop')" role="img" aria-label="A bookshop front with books displayed outside"><div class="credit">Photo: Tom Juggins / <a href="https://unsplash.com/photos/z3SEWxnEu3Q">Unsplash</a></div></div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="eyebrow">Visit Local Books</span>
+<h2 style="font-size:clamp(30px,4vw,44px)">Collect while you run your errands</h2>
+<p style="margin:0;color:var(--soft)" id="addr"></p>
+<div class="hrs" id="hours"></div>
+<p style="margin:0">Can't find what you're after? Ask a bookseller — we can track down a book from part of a title or a character's name, and order missing volumes. We'll check the price and timing with you first.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn green" id="mailStore" href="#">Email the store</a><a class="btn ghost" href="#picks">Browse staff picks</a></div>
+</div>
+</div></section>
+<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between">
+<strong style="color:#fff;font-family:Outfit,sans-serif;font-size:20px">Local Books</strong>
+<span>Local Books Bookstore Pty Ltd · Prices in AUD, shown as examples for the trial</span>
+<span>Photos: Unsplash · Covers: Open Library</span>
+</div></footer>
+
+<style>
+dialog{border:0;border-radius:26px;padding:0;max-width:760px;width:calc(100% - 28px);background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,24,32,.55)}
+.dlg{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;padding:26px}
+@media(max-width:600px){.dlg{grid-template-columns:1fr}.dlg .cv{max-width:170px}}
+.dlg .form input{min-height:46px}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:20px}
+.note{background:var(--green2);border-radius:14px;padding:12px 14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 22px;border-radius:999px;z-index:60;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.resitem{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+</style>
+<dialog id="dlg" aria-labelledby="dTitle"><div style="position:relative"><button class="x" type="button" data-close aria-label="Close">×</button>
+<div class="dlg">
+<div id="dCover"></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="eyebrow" id="dSeries"></span>
+<h2 id="dTitle" style="font-size:30px"></h2>
+<div class="meta" id="dMeta"></div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="price" id="dPrice" style="font-size:24px"></span><span class="stk" id="dStock"></span></div>
+<p class="rev" id="dRev" style="font-size:15px"></p>
+<form class="form" id="resForm">
+<label for="rName" style="font-weight:600;font-size:14px">Your name</label><input id="rName" type="text" required autocomplete="name">
+<label for="rEmail" style="font-weight:600;font-size:14px">Email for the confirmation</label><input id="rEmail" type="email" required autocomplete="email">
+<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" id="rAlert" style="width:18px;height:18px;margin-top:3px;accent-color:var(--green)"> <span id="rAlertTxt">Email me when the next volume arrives</span></label>
+<div class="note" id="dNote"></div>
+<button class="btn" type="submit" id="resBtn">Reserve — pay in store</button>
+</form>
+</div></div></div></dialog>
+
+<dialog id="resDlg" aria-labelledby="rTitle"><div style="position:relative;padding:26px"><button class="x" type="button" data-close aria-label="Close">×</button>
+<h2 id="rTitle" style="font-size:28px;margin-bottom:6px">My reservations</h2>
+<p class="meta" style="margin:0 0 10px">Saved on this device. A bookseller confirms each one by email.</p>
+<div id="resList"></div></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS = ['#1F4D3A','#B4532A','#2F5D8A','#6B3FA0','#8A3B1E','#264653','#7A1F3B','#3A5A2E'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let STORE = {}, BOOKS = [], filterG = '', ageMin = '', query = '', current = null;
+
+// Where did the visitor come from? (?src=instagram / tiktok / email) — kept for the visit so staff can count orders per channel
+const params = new URLSearchParams(location.search);
+let src = params.get('src'); try { if (src) sessionStorage.setItem('lb_src', src); else src = sessionStorage.getItem('lb_src'); } catch {}
+src = (src || 'website').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || 'website';
+
+const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 4000); }
+const money = p => 'A$' + Number(p).toFixed(2);
+const stockInfo = b => b.stock <= 0 ? ['On order — reserve and we\u2019ll confirm timing', 'bad'] : b.stock <= 2 ? [`Only ${b.stock} left on the shelf`, 'warn'] : ['In stock', 'ok'];
+const hFmt = h => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return (hh % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (hh >= 12 ? 'pm' : 'am'); };
+const mailto = (subject, body) => `mailto:${encodeURIComponent(STORE.email || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const ageNum = b => parseInt(b.age, 10) || 0;
+const colorOf = b => COLORS[[...b.id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+
+// ---------- real covers from Open Library (cached on this device) ----------
+const coverCache = store.get('lb_covers_v1', {});
+function coverHTML(b){ const c = coverCache[b.id]; const tag = b.series && b.vol ? `<span class="tagS">${esc(b.series)} #${b.vol}</span>` : '';
+  return `<span class="fb" style="background:${colorOf(b)}"><strong>${esc(b.title)}</strong><span style="font-size:13px;margin-top:4px">${esc(b.author)}</span></span>` +
+    (b.cover || c ? `<img src="${esc(b.cover || c)}" alt="Cover of ${esc(b.title)}" loading="lazy" onerror="this.remove()" style="position:relative">` : '') + tag; }
+async function findCover(b){
+  if (b.cover || coverCache[b.id] !== undefined) return;
+  try {
+    const title = b.title.replace(/\(.*?\)/g, '').replace(/,? Vol\. ?\d+|: Volume \d+/i, '').trim();
+    const author = b.author.split('&')[0].trim();
+    const r = await fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=5&fields=cover_i,title`);
+    const j = await r.json(); const hit = (j.docs || []).find(d => d.cover_i);
+    coverCache[b.id] = hit ? `https://covers.openlibrary.org/b/id/${hit.cover_i}-L.jpg` : '';
+  } catch { return; }
+  store.set('lb_covers_v1', coverCache);
+  document.querySelectorAll(`[data-cv="${b.id}"]`).forEach(el => el.innerHTML = coverHTML(b));
+}
+
+// ---------- header: hours ----------
+function renderHours(){ const d = new Date(), t = STORE.hours?.[d.getDay()], h = d.getHours() + d.getMinutes() / 60;
+  if (!t) return; const open = h >= t[0] && h < t[1];
+  $('openNow').innerHTML = `<span class="dot" style="background:${open ? 'var(--ok)' : 'var(--bad)'}"></span>${open ? 'Open now · until ' + hFmt(t[1]) : 'Closed now'}`;
+  $('hours').innerHTML = [1,2,3,4,5,6,0].map(i => { const x = STORE.hours[i]; return `<span class="${i === d.getDay() ? 'today' : ''}">${DAYS[i]}</span><span class="${i === d.getDay() ? 'today' : ''}">${x ? hFmt(x[0]) + ' – ' + hFmt(x[1]) : 'Closed'}</span>`; }).join(''); }
+
+// ---------- catalogue ----------
+function matches(b){ const q = query.toLowerCase().trim();
+  if (filterG && b.genre !== filterG) return false;
+  if (ageMin === '6' && ageNum(b) > 8) return false;
+  if (ageMin === '9' && (ageNum(b) < 7 || ageNum(b) > 12)) return false;
+  if (ageMin === '13' && ageNum(b) < 12) return false;
+  if (!q) return true; const hay = `${b.title} ${b.author} ${b.series} ${b.genre} ${b.tags}`.toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w)); }
+function bookCard(b){ const [t, k] = stockInfo(b);
+  return `<article class="book"><button class="cv" data-open="${esc(b.id)}" data-cv="${esc(b.id)}" aria-label="${esc(b.title)} — details and reserve">${coverHTML(b)}</button>
+  <h3>${esc(b.title)}</h3><span class="meta">${esc(b.author)} · Ages ${esc(b.age)}</span>
+  <span class="stk ${k}">● ${esc(t)}</span><p class="rev">“${esc(b.review)}” — ${esc(b.staff)}</p>
+  <div class="brow"><span class="price">${money(b.price)}</span><button class="btn" style="min-height:40px;padding:0 16px;font-size:14px" data-open="${esc(b.id)}">Reserve</button></div></article>`; }
+function renderGrid(){ const list = BOOKS.filter(matches);
+  // keep each series together so readers find the next volume
+  list.sort((a, b) => (a.series || a.title).localeCompare(b.series || b.title) || a.vol - b.vol);
+  $('pickTitle').textContent = query || filterG || ageMin ? `${list.length} ${list.length === 1 ? 'book matches' : 'books match'}` : `${BOOKS.length} graphic novels our booksellers love`;
+  $('grid').innerHTML = list.length ? list.map(bookCard).join('') : `<div class="empty">No staff pick matches that yet. <a href="#choose">Try Help me choose</a> or <a href="#visit">ask a bookseller</a> — we can order it in.</div>`;
+  list.forEach(findCover); }
+function renderChips(){ const g = [...new Set(BOOKS.map(b => b.genre))];
+  $('chips').innerHTML = ['', ...g].map(x => `<button class="chip" type="button" data-g="${esc(x)}" aria-pressed="${x === filterG}">${esc(x || 'All')}</button>`).join('');
+  $('genre').innerHTML = '<option value="">All genres</option>' + g.map(x => `<option${x === filterG ? ' selected' : ''}>${esc(x)}</option>`).join(''); }
+$('chips').addEventListener('click', e => { const c = e.target.closest('[data-g]'); if (!c) return; filterG = c.dataset.g; renderChips(); renderGrid(); });
+$('searchForm').addEventListener('submit', e => { e.preventDefault(); query = $('q').value; filterG = $('genre').value; ageMin = $('age').value; renderChips(); renderGrid(); document.getElementById('picks').scrollIntoView(); });
+$('q').addEventListener('input', () => { query = $('q').value; renderGrid(); });
+
+// ---------- book dialog & reservation ----------
+function openBook(id){ const b = BOOKS.find(x => x.id === id); if (!b) return; current = b; const [t, k] = stockInfo(b);
+  $('dCover').innerHTML = `<div class="cv" data-cv="${esc(b.id)}" style="cursor:default">${coverHTML(b)}</div>`;
+  $('dSeries').textContent = b.series ? `${b.series}${b.vol ? ' · Book ' + b.vol : ''}` : b.genre;
+  $('dTitle').textContent = b.title; $('dMeta').textContent = `${b.author} · Ages ${b.age} · ${b.genre}`;
+  $('dPrice').textContent = money(b.price); $('dStock').className = 'stk ' + k; $('dStock').textContent = '● ' + t;
+  $('dRev').textContent = `“${b.review}” — ${b.staff}, bookseller`;
+  $('rAlert').parentElement.style.display = b.series ? 'flex' : 'none';
+  $('rAlertTxt').textContent = `Email me when the next ${b.series} volume arrives`;
+  $('dNote').textContent = b.stock > 0 ? 'A bookseller checks the copy and emails you a collection deadline. We hold it for 48 hours from confirmation, then return it to the shelf. Pay at the counter when you collect.' : 'This one is on order. We\u2019ll check the supplier and email you the price and timing to approve before anything is ordered.';
+  const me = store.get('lb_me', {}); if (me.name) $('rName').value = me.name; if (me.email) $('rEmail').value = me.email;
+  $('dlg').showModal(); findCover(b); }
+document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openBook(o.dataset.open); if (e.target.closest('[data-close]')) e.target.closest('dialog').close(); });
+$('resForm').addEventListener('submit', e => { e.preventDefault(); const b = current; if (!b) return;
+  const name = $('rName').value.trim(), email = $('rEmail').value.trim(); store.set('lb_me', { name, email });
+  const ref = 'LB-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const body = `New reservation request\n\nReference: ${ref}\nBook: ${b.title} (${b.author})\nPrice: ${money(b.price)}\nShelf status when reserved: ${stockInfo(b)[0]}\n\nCustomer: ${name}\nEmail: ${email}\nSeries alert: ${$('rAlert').checked && b.series ? 'Yes — ' + b.series : 'No'}\nCame from: ${src}\n\nStaff: please confirm the copy, then email the customer a 48-hour collection deadline. Payment at the counter.`;
+  const list = store.get('lb_res', []); list.push({ ref, id: b.id, title: b.title, at: new Date().toISOString() }); store.set('lb_res', list.slice(-20));
+  renderRes(); $('dlg').close();
+  location.href = mailto(`Reservation ${ref}: ${b.title}`, body);
+  toast(`Almost done — send the email that just opened to reserve “${b.title}”. Ref ${ref}`); });
+function renderRes(){ const list = store.get('lb_res', []); $('resCount').textContent = list.length ? `(${list.length})` : '';
+  $('resList').innerHTML = list.length ? list.slice().reverse().map(r => `<div class="resitem"><div style="flex:1"><strong>${esc(r.title)}</strong><div class="meta">Ref ${esc(r.ref)} · requested ${new Date(r.at).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' })}</div></div><button class="chip" type="button" data-forget="${esc(r.ref)}">Remove</button></div>`).join('') : '<p>No reservations yet. Tap “Reserve” on any book.</p>'; }
+$('resList').addEventListener('click', e => { const r = e.target.dataset.forget; if (!r) return; store.set('lb_res', store.get('lb_res', []).filter(x => x.ref !== r)); renderRes(); });
+$('myResBtn').onclick = () => { renderRes(); $('resDlg').showModal(); };
+
+// ---------- help me choose (matches against the 20 staff picks, explains why) ----------
+const PREF = ['funny','mystery','dragons','fantasy','true story','school','friendship','family','manga','spies','sport','romance','short & easy'];
+$('prefChips').innerHTML = PREF.map(p => `<button class="chip" type="button" aria-pressed="false">${p}</button>`).join('');
+$('prefChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });
+const SYN = { funny:['funny','silly','laugh','humour','humor','hilarious','puns','jokes'], mystery:['mystery','detective','detectives','clues','solve','crime'], dragons:['dragon','dragons'], fantasy:['fantasy','magic','magical','creatures','quest','troll'], 'true story':['true','real','memoir','life'], school:['school','class','teacher'], friendship:['friend','friends','friendship','club'], family:['family','sister','sisters','brother','siblings'], manga:['manga','anime','japanese'], spies:['spy','spies','secret','secrets','agent'], sport:['sport','sports','derby','skating'], romance:['romance','love','crush'], 'short & easy':['short','easy','reluctant','quick','little text','pictures'], adventure:['adventure','pirates','pirate','sea','ocean','action'], worries:['worry','worries','anxious','anxiety','feelings'] };
+function recommend(text, picked){ const t = text.toLowerCase(); const agem = t.match(/(\d{1,2})[\s-]*(?:yo|year|yr)/); const age = agem ? +agem[1] : (/(teen|teenager|high school)/.test(t) ? 14 : null);
+  const want = new Set(picked); for (const [k, ws] of Object.entries(SYN)) if (ws.some(w => t.includes(w))) want.add(k);
+  const scored = BOOKS.map(b => { const hay = `${b.tags} ${b.genre} ${b.title} ${b.series}`.toLowerCase(); const hits = [];
+    want.forEach(k => { const ws = SYN[k] || [k]; if (k === 'short & easy' ? ageNum(b) <= 7 : ws.some(w => hay.includes(w))) hits.push(k); });
+    let s = hits.length * 3; if (age !== null) { const a = ageNum(b); s += a <= age ? (age - a <= 4 ? 2 : 0.5) : -6; }
+    if (b.stock > 0) s += 0.5; if (b.vol > 1) s -= 1; return { b, s, hits }; }).sort((x, y) => y.s - x.s);
+  return { top: scored.filter(x => x.s > 0.5).slice(0, 2), want: [...want], age }; }
+$('matchBtn').onclick = () => { const text = $('pref').value.trim(); const picked = [...document.querySelectorAll('#prefChips [aria-pressed=true]')].map(c => c.textContent);
+  if (!text && !picked.length) { $('answer').innerHTML = '<p class="small">Tell us a little about the reader, or tap a few of the options above.</p>'; return; }
+  const { top, want, age } = recommend(text, picked);
+  const prefs = `Reader's interests: ${text || '(none written)'}\nSelected: ${picked.join(', ') || 'none'}`;
+  const confirm = `<a class="btn ghost" style="min-height:40px;font-size:14px" href="${esc(mailto('Book recommendation request', prefs + '\n\nSuggested online: ' + (top.map(x => x.b.title).join(', ') || 'no match') + '\n\nPlease check this suggestion and reply with your pick.'))}">Ask a bookseller to confirm</a>`;
+  if (!top.length || top[0].hits.length === 0) { $('answer').innerHTML = `<div class="note">None of our 20 staff picks is a strong match for that yet. A bookseller can ask a follow-up question or order something in for you.<div style="margin-top:10px">${confirm}</div></div>`; return; }
+  $('answer').innerHTML = top.map(({ b, hits }, i) => `<div class="answer" style="margin-bottom:10px"><button class="cv" data-open="${esc(b.id)}" data-cv="${esc(b.id)}" aria-label="${esc(b.title)}">${coverHTML(b)}</button><div><span class="eyebrow">${i ? 'Also worth a look' : 'Our best match'}</span><h3 style="font-size:20px;margin:2px 0 4px">${esc(b.title)}</h3><div class="meta">${esc(b.author)} · Ages ${esc(b.age)} · ${money(b.price)} · <span class="stk ${stockInfo(b)[1]}">${esc(stockInfo(b)[0])}</span></div><p style="margin:6px 0;font-size:15px"><strong>Why:</strong> it matches ${hits.map(esc).join(', ')}${age ? ` and suits a ${age}-year-old` : ''}. ${esc(b.review)}</p><button class="btn" style="min-height:38px;font-size:14px" data-open="${esc(b.id)}">Reserve this</button></div></div>`).join('') + `<p class="small" style="margin:4px 0 8px">Suggested automatically from our 20 staff picks. Want a person to check it?</p>${confirm}`;
+  top.forEach(x => findCover(x.b)); };
+
+// ---------- membership ----------
+$('joinForm').addEventListener('submit', e => { e.preventDefault(); const em = $('jEmail').value.trim(); const g = [...document.querySelectorAll('#jGenres input:checked')].map(i => i.value); const s = $('jSeries').value;
+  location.href = mailto('Join Local Books membership', `Please add me to the free Local Books email membership.\n\nEmail: ${em}\nFavourite genres: ${g.join(', ') || 'any'}\nNew-volume alert for: ${s || 'none'}\nCame from: ${src}`);
+  $('joinMsg').textContent = 'Your email app has opened — press send to join. Welcome to Local Books!'; });
+
+// ---------- weekly pick ----------
+function renderWeekly(){ const b = BOOKS.find(x => x.id === STORE.weeklyPick) || BOOKS[0]; if (!b) return;
+  $('weeklyCard').innerHTML = `<button class="cv" data-open="${esc(b.id)}" data-cv="${esc(b.id)}" aria-label="${esc(b.title)}">${coverHTML(b)}</button><div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow" style="color:#FFB896">${esc(b.staff)}'s pick</span><h3 style="font-size:26px;color:#fff">${esc(b.title)}</h3><span class="meta">${esc(b.author)} · Ages ${esc(b.age)} · ${money(b.price)}</span><p style="margin:0;font-size:17px">“${esc(b.review)}”</p><button class="btn" style="align-self:flex-start" data-open="${esc(b.id)}">Reserve it for this weekend</button></div>`;
+  const tag = u => u + (u.includes('?') ? '&' : '?') + 'utm_source=localbooks';
+  $('igLink').href = tag(STORE.instagram || 'https://www.instagram.com/'); $('ttLink').href = tag(STORE.tiktok || 'https://www.tiktok.com/');
+  findCover(b); }
+
+// ---------- boot ----------
+fetch('books.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  STORE = d.store || {}; BOOKS = d.books || [];
+  $('stockNote').textContent = STORE.lastStockCheck ? 'Shelf last checked ' + new Date(STORE.lastStockCheck + 'T12:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+  $('addr').textContent = `${STORE.address || ''}${STORE.phone ? ' · ' + STORE.phone : ''} · ${STORE.email || ''}`;
+  $('mailStore').href = mailto('Question for Local Books', '');
+  const genres = [...new Set(BOOKS.map(b => b.genre))];
+  $('jGenres').innerHTML = genres.map(g => `<label><input type="checkbox" value="${esc(g)}"> ${esc(g)}</label>`).join('');
+  $('jSeries').innerHTML += [...new Set(BOOKS.filter(b => b.series).map(b => b.series))].sort().map(s => `<option>${esc(s)}</option>`).join('');
+  renderHours(); setInterval(renderHours, 60000); renderChips(); renderGrid(); renderWeekly(); renderRes();
+}).catch(() => { $('grid').innerHTML = '<div class="empty">We couldn\u2019t load the catalogue. Please refresh the page.</div>'; });
+}
+</script>
+</body>
+</html>
